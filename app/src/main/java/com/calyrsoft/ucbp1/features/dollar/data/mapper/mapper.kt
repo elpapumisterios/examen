@@ -3,16 +3,22 @@ package com.calyrsoft.ucbp1.features.dollar.data.mapper
 import com.calyrsoft.ucbp1.features.dollar.data.database.entity.DollarEntity
 import com.calyrsoft.ucbp1.features.dollar.domain.model.DollarModel
 
-fun DollarEntity.toModel() : DollarModel {
+fun DollarEntity.toModel(): DollarModel {
     return DollarModel(
-        dollarOfficial = dollarOfficial,
-        dollarParallel = dollarParallel
+        compraOficial = compraOficial,
+        ventaOficial = ventaOficial,
+        compraParalelo = compraParalelo,
+        ventaParalelo = ventaParalelo,
+        fechaActualizacion = fechaActualizacion
     )
 }
 
-fun DollarModel.toEntity() : DollarEntity {
+fun DollarModel.toEntity(): DollarEntity {
     return DollarEntity(
-        dollarOfficial = dollarOfficial,
-        dollarParallel = dollarParallel)
+        compraOficial = compraOficial,
+        ventaOficial = ventaOficial,
+        compraParalelo = compraParalelo,
+        ventaParalelo = ventaParalelo,
+        fechaActualizacion = fechaActualizacion
+    )
 }
-

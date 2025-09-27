@@ -9,10 +9,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DollarViewModel(
     val fetchDollarUseCase: FetchDollarUseCase
-): ViewModel() {
+) : ViewModel() {
 
     sealed class DollarUIState {
         object Loading : DollarUIState()
@@ -20,17 +23,25 @@ class DollarViewModel(
         class Success(val data: DollarModel) : DollarUIState()
     }
 
+    private val _uiState = MutableStateFlow<DollarUIState>(DollarUIState.Loading)
+    val uiState: StateFlow<DollarUIState> = _uiState.asStateFlow()
+
     init {
         getDollar()
     }
 
-    private val _uiState = MutableStateFlow<DollarUIState>(DollarUIState.Loading)
-    val uiState: StateFlow<DollarUIState> = _uiState.asStateFlow()
-
     fun getDollar() {
         viewModelScope.launch(Dispatchers.IO) {
-                    fetchDollarUseCase.invoke().collect {
-                        data -> _uiState.value = DollarUIState.Success(data) }
+            fetchDollarUseCase.invoke().collect { data ->
+                // Agregamos la fecha de actualización
+                val fechaActualizacion = SimpleDateFormat(
+                    "dd/MM/yyyy HH:mm:ss", Locale.getDefault()
+                ).format(Date())
+
+                val updatedData = data.copy(fechaActualizacion = fechaActualizacion)
+
+                _uiState.value = DollarUIState.Success(updatedData)
+            }
         }
     }
 }
